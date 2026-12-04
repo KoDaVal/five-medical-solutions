@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  /* Verde azulado del logo (#3C847C) */
+  --color-brand-50: #eff7f6;
+  --color-brand-100: #d9ece9;
+  --color-brand-200: #b3dad5;
+  --color-brand-300: #86c2bb;
+  --color-brand-400: #5fa79e;
+  --color-brand-500: #4b9a91;
+  --color-brand-600: #3c847c;
+  --color-brand-700: #316b65;
+  --color-brand-800: #27544f;
+  --color-brand-900: #1b3e3a;
+  --color-brand-950: #102724;
+
+  /* Vino del logo (#6C243C) */
+  --color-wine-50: #faf1f4;
+  --color-wine-100: #f3dfe7;
+  --color-wine-200: #e5bfcf;
+  --color-wine-300: #c98aa4;
+  --color-wine-400: #a95577;
+  --color-wine-500: #8a3555;
+  --color-wine-600: #6c243c;
+  --color-wine-700: #571c30;
+  --color-wine-800: #431626;
+  --color-wine-900: #2f0f1b;
+  --color-wine-950: #1d0911;
+
+  --color-paper: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-night: #000000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Titulares: tracking cerrado y renglones equilibrados, como en los sitios de producto */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  letter-spacing: -0.045em;
+}
+p {
+  text-wrap: pretty;
+}
+
+button,
+[role="button"],
+summary,
+select {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-950);
+}
+
+/* Entrada del hero: una sola vez al cargar */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pulso del botón flotante */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.45; }
+  80%, 100% { transform: scale(1.45); opacity: 0; }
+}
+.ping-soft { animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.28s; }
+.rise-4 { animation-delay: 0.4s; }
+
+/*
+ * Revelado al hacer scroll. Solo se activa donde el navegador lo soporta
+ * (animation-timeline) y sin "reducir movimiento"; en los demás, todo se ve normal.
+ */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(56px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0.35; transform: scale(0.9); border-radius: 3rem; }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 55%;
+    }
+    .reveal-scale {
+      animation: reveal-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+/* Barra de vidrio esmerilado */
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}
+
+/* Texto con degradado de marca */
+.text-grad {
+  background-image: linear-gradient(100deg, var(--color-brand-800) 0%, var(--color-brand-600) 45%, var(--color-brand-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Respuesta al cursor: la foto se acerca dentro de su marco */
+.card-link {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+.card-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.25);
+}
+.zoom {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card-link:hover .zoom,
+.zoom-host:hover .zoom {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .ping-soft {
+    animation: none;
+    opacity: 0;
+  }
+  .card-link,
+  .zoom {
+    transition: none;
+  }
+  .card-link:hover,
+  .card-link:hover .zoom,
+  .zoom-host:hover .zoom {
+    transform: none;
+  }
+  .hero-video {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 3px;
 }

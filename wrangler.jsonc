@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "five-medical-solutions",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "five-medical-solutions"
+    }
+  ],
+  // SUPABASE (pendiente): al crear el proyecto de Supabase, descomentar para que el plan gratis
+  // no se pause (ping diario a las 15:00 UTC; el código está en worker.ts).
+  // "triggers": { "crons": ["0 15 * * *"] },
+  "observability": { "enabled": true }
+}
