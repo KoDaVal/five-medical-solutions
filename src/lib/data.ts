@@ -7,7 +7,9 @@ export const SITE = {
     "En Five Medical Solutions Group S.A. De C.V., brindamos al sector salud tanto público como privado el diseño y fabricación, reacondicionamiento, rehabilitación y comercialización de equipo y áreas médicas.",
   commitment:
     "Nuestro compromiso con los clientes es otorgarles productos y servicios eficientes, con personal capacitado, así como las garantías de su uso.",
-  url: "https://fivemedicalsolutions.com",
+  // Mientras el sitio viva en un subdominio de pruebas (120efyb.com) no se indexa en buscadores.
+  // Al pasar al dominio del cliente: cambiar esta URL por "https://fivemedicalsolutions.com".
+  url: "https://fivemedical.120efyb.com",
   email: "atencionalcliente@fivemedicalsolutions.com",
   phones: [
     { label: "(222) 605 59 11", href: "tel:2226055911" },
@@ -36,6 +38,9 @@ export const HERO_VIDEO: { mp4: string; webm?: string } | null = {
 
 export const wa = (text = "Hola, me gustaría recibir información.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+/** ¿Se permite que Google indexe el sitio? Solo en el dominio definitivo. */
+export const INDEXABLE = !SITE.url.includes("120efyb.com");
 
 export const NAV = [
   { href: "/", label: "Inicio" },

@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 import { FloatingCta } from "@/components/floating-cta";
 import { ChromeGate } from "@/components/chrome-gate";
 import { Tracker } from "@/components/tracker";
-import { SITE } from "@/lib/data";
+import { INDEXABLE, SITE } from "@/lib/data";
 import { dbConfigured } from "@/lib/supabase";
 
 const body = Geist({
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
+  robots: INDEXABLE ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
